@@ -6,6 +6,7 @@
 
 ## Group members
 
+- Mahij Gosai
 - Cyril Ibrahim
 - Valentin Fournel
 - POUELMO NGONDIA Russine Maurine
@@ -14,7 +15,6 @@
 - Dinh Chi NGUYEN
 - Rakesh Pallepogu
 - Guilhem LE DU
-- Mahij Gosai
 - Soukaina Bahami
 
 ## Environment
