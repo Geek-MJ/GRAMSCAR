@@ -27,7 +27,7 @@ For a revenue figure shown to a customer, we selected the original TD2 routing r
 | B — Outcomes and decision | [Code](compute_part_b.py), [integrated results](part-b-configuration.csv), [ballots](part-b-decisions.csv), [model matrix](model-question-matrix.csv), [decision](decision.md), [total costs](decision-costs.csv), [routing audit](td2-routing-calls.csv) |
 | C — Analysis | [Summary](analysis.md), [tipping point](Analyse_Pair_C/tipping-point.md), [uncertainty](Analyse_Pair_C/uncertainty.md), [limits and conclusion](Analyse_Pair_C/limits_conclusion.md), [interval code](compute_uncertainty.py), [interval results](uncertainty-intervals.csv) |
 | Modified case | [Scenario](modified-case-en.md), [cost explanation](modified-case.md), [updated decision](modified-decision.md), [integrated results](part-b-configuration-modified.csv), [total costs](decision-costs-modified.csv), [fallback audit](td2-routing-calls-modified.csv) |
-| Presentation | [Three slides](slides.pptx), [slide 3 evidence](slide3-sources.md) |
+| Presentation | [Final oral presentation — Parts A, B and C](slides.pptx), [figure evidence](slide3-sources.md) |
 | Cross-reviews | [A](review-A.md), [B](review-B.md), [C](review-C.md) |
 | Report | [TD3 session report](../reports/td3.md) |
 
@@ -69,3 +69,5 @@ API-equivalent cost uses the documented input and output prices for the exact pr
 The recommendation assumes USD 200 per incorrect answer and USD 2 per abstention, using the lecture's illustrative business assumptions. The independent SQL check is a deployment requirement; its cost and effectiveness were not measured.
 
 The review records distinguish human review from automated checks. Pair B's human review is recorded; Pair A and Pair C human cross-review sign-offs and the cross-pair slide-link check are not recorded in the current repository.
+
+The final oral presentation is the team-supplied three-slide deck. The earlier `build_slides.py` generates a different analytical layout; it is not needed to reproduce the final team deck. See the figure evidence for clarification of the original Pair A slide labels.
