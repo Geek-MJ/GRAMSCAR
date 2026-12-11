@@ -42,3 +42,7 @@ python skeleton-multi-llm-en.py --replay traces-td1.jsonl --state replay-check.j
 ```
 
 The setup script downloads the official student kit `2026-10-18-students-1`, checks the ZIP SHA-256 and restores the original database and supporting files. Existing group results are not overwritten. The replay uses stored SQL responses and makes **no model API calls**, so no API keys are needed. The new `replay-check` files contain replayed results and must not be mixed with the original real traces.
+
+## TD3 — Quantifying and deciding
+
+The integrated results, reproducible scripts, three-slide presentation and decision evidence are in [TD3/](TD3/README.md). Read the [TD3 session report](reports/td3.md) and the [Pair B decision](TD3/decision.md). The existing Part A archive is retained; the integrated table adds the original TD2 routing rule as the required line 6.

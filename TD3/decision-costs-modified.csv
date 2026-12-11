@@ -1,0 +1,9 @@
+configuration,correct,incorrect,abstentions,api_equivalent_calls_per_question_usd,actual_spend_batch_usd,error_component_usd,abstention_component_usd,total_api_equivalent_per_question_usd
+gpt_oss_20b,18,2,0,0.000198001,N/A,20.0,0,20.000198001
+gpt_oss_120b,0,0,20,0,0,0,2,2
+day_model,18,2,0,N/A,0,20.0,0,N/A
+quorum_td2_2_of_3,10,0,10,N/A,N/A,0,1.0,N/A
+quorum_day_2_of_3,16,0,4,N/A,N/A,0,0.4,N/A
+routing_td2,20,0,0,0.000348143,N/A,0,0,0.000348143
+quorum_td2_3_of_5_optional,11,1,8,N/A,N/A,10.00,0.8,N/A
+routing_proposed_td3,10,0,10,0.00007761,N/A,0,1.0,1.00007761

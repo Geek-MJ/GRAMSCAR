@@ -1,0 +1,15 @@
+{
+  "error_cost_usd": "200",
+  "abstention_cost_usd": "2",
+  "baseline_recommendation": "routing_td2",
+  "modified_recommendation": "routing_td2",
+  "baseline_total_usd": "0.0002494215",
+  "modified_total_usd": "0.000348143",
+  "withdrawal_increment_usd": "0.0000987215",
+  "error_tipping_point_vs_20b_usd": "0.000514205",
+  "wilson_95_lower": 0,
+  "wilson_95_upper": 0.16113012549493322,
+  "upper_bound_error_component_usd": 32.226025098986646,
+  "upper_bound_total_usd": 32.22627452048665,
+  "assumptions": "Illustrative lecture business costs, not measured company losses; free capacity for each eligible resource; deterministic SQL check required, incremental verification cost not measured; no production guarantee."
+}

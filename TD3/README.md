@@ -5,8 +5,8 @@ This analysis compares six configurations on the same 20 questions, C01–C20. I
 From the root of the repository or the extracted archive, run:
 
 ```bash
-python td3/compute_part_a.py
-python td3/verify_part_a.py
+python3 TD3/compute_part_a.py
+python3 TD3/verify_part_a.py
 ```
 
 The scripts use Python 3.10+ and the standard library. The inputs are included and the calculation runs offline.
@@ -58,3 +58,35 @@ Coverage divides calls with a documented exact price by calls with known usage. 
 For successful Groq calls, the supplied traces leave `cost_native` blank and the inputs contain no dated evidence of the free plan used for those runs. Their actual spend remains `N/A`. OpenRouter native cost values come directly from the trace. The CSV and JSONL copies of the day model are checked against each other and counted once.
 
 For outcomes, the latest attempt of each model supplies its value. The quorum uses the TD2 `vote_k_sur_n` method with a fixed panel and threshold. The method is extracted into [vote_td2.py](vote_td2.py) for offline reproduction. The reference is compared after voting. The reference values agree across the supplied traces and the calculation uses those values. An independent database run and a human cross-review are separate validation steps. The observed frequencies describe this batch of 20 questions.
+
+## Integrated TD3 — Part B and working analysis
+
+The repository uses the existing uppercase directory `TD3/`. The professor's lowercase `td3/` convention refers to this directory. The supplied Part A table and original archive remain intact in substance; the source paths were corrected to match the actual directory, and the expected evidence folder was restored.
+
+From the repository root, using Python 3.10+ and the standard library:
+
+```bash
+python3 TD3/compute_part_a.py
+python3 TD3/verify_part_a.py
+python3 TD3/compute_part_b.py
+python3 TD3/verify_part_b.py
+```
+
+The first two commands reproduce the existing Part A tables, and the last two produce and independently verify the integrated configuration and decision tables. No API credentials, new model requests or external data downloads are required. The original TD2 family routing is the required line 6; the new proposal remains as an optional extra for comparison.
+
+| Deliverable | File |
+|---|---|
+| Integrated baseline (six required configurations and two optional rows) | [part-b-configuration.csv](part-b-configuration.csv) |
+| Baseline decisions with ballots | [part-b-decisions.csv](part-b-decisions.csv) |
+| Six-model question matrix | [model-question-matrix.csv](model-question-matrix.csv) |
+| TD2 routing replay and call evidence | [routing-replay.md](routing-replay.md), [td2-routing-calls.csv](td2-routing-calls.csv) |
+| Business decision and loss-adjusted costs | [decision.md](decision.md), [decision-costs.csv](decision-costs.csv) |
+| Working tipping point, interval, and limitations | [analysis.md](analysis.md), [decision-metrics.json](decision-metrics.json) |
+| Modified case | [modified-case.md](modified-case.md), [modified-decision.md](modified-decision.md), [part-b-configuration-modified.csv](part-b-configuration-modified.csv), [decision-costs-modified.csv](decision-costs-modified.csv) |
+| Three slides and evidence links | [slides.pptx](slides.pptx), [slide3-sources.md](slide3-sources.md) |
+| Automated pre-review findings (human confirmation pending) | [review-A.md](review-A.md), [review-B.md](review-B.md), [review-C.md](review-C.md) |
+| Session report | [reports/td3.md](../reports/td3.md) |
+
+Optional slide regeneration: `uv run --no-project --with python-pptx python TD3/build_slides.py` (or install python-pptx in your own virtual environment). The PPTX is already included.
+
+The evidence files document the observations and assumptions. Human cross-pair reviews, contribution names, the oral, and the Moodle submission must be completed by the team. No reviewer identity or sign-off has been invented.
