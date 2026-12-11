@@ -1,0 +1,8 @@
+configuration,attempts_change,access_failures_change,known_usage_attempts_change,costed_attempts_change,input_tokens_change,output_tokens_change,api_equivalent_usd_ex_tax_change,known_subtotal_usd_ex_tax_change,correct_change,incorrect_change,abstentions_change
+gpt_oss_20b,0,0,0,0,0,0,0.00000000,N/A,0,0,0
+gpt_oss_120b,0,20,-20,-20,-12814,-5161,-0.00789293,N/A,-19,-1,20
+day_model,0,0,0,0,0,0,N/A,0,0,0,0
+quorum_td2_2_of_3,0,20,-20,-20,-12814,-5161,N/A,-0.00789293,-8,0,8
+quorum_day_2_of_3,0,20,-20,-20,-12814,-5161,N/A,-0.00789293,-3,-1,4
+routing_proposed_td3,0,10,-10,-10,-6430,-3970,-0.00494060,N/A,-9,-1,10
+quorum_td2_3_of_5_optional,0,20,-20,-20,-12814,-5161,N/A,-0.00789293,-6,0,6
