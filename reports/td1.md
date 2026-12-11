@@ -94,8 +94,3 @@ We used the latest observed result per available model/question cell, so these r
 
 The final four B results (C05–C08) were provided as original JSONL and CSV traces. No cases were filled with invented, simulated or replayed model responses.
 
-## Contributions
-
-Cyril Ibrahim ran Model C on C01–C20 and recorded the original CSV and JSONL results. The shared repository contains contributions for the SQL references and models A, B, D and E. Individual assignments for the other models and independent reference checks are not specified in the recorded evidence.
-
-AI assistance was used to consolidate the existing experiment data, prepare the comparative tables and document the experiment. The original model outputs were not altered to improve scores. The group retained responsibility for the submitted results.
