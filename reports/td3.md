@@ -6,12 +6,12 @@
 
 The project answers numeric business questions by generating SQL, executing it and checking the returned value. TD3 uses the TD1/TD2 traces and the professor's dated prices and additional model, without new API calls.
 
-- Pair A's uploaded archive and calculation are preserved in [TD3](../TD3/README.md). [Original costs](../TD3/configuration-comparison-en.csv) include two updated prices, explicit missing price coverage and native-spend evidence.
-- Pair B independently replayed the vote and compared against the repository reference file. It added [the six-model matrix](../TD3/model-question-matrix.csv), [configuration table](../TD3/part-b-configuration.csv) and [decision](../TD3/decision.md).
-- We applied the actual TD2 family routing rule instead of treating Pair A's new proposal as the required line 6. The original rule's available-capacity assumption is stated in [routing-replay.md](../TD3/routing-replay.md); both original and proposed rows remain available.
-- [Working analysis](../TD3/analysis.md) includes the break-even point and uncertainty, for Pair C to confirm.
-- The [modified case](../TD3/modified-decision.md) replaces 120B calls with hypothetical 404s; the [new table](../TD3/part-b-configuration-modified.csv) and fallback trace evidence are retained separately.
-- [Slides](../TD3/slides.pptx) and [slide 3 evidence map](../TD3/slide3-sources.md) connect conclusions to original trace records and computations.
+- Pair A's uploaded archive and calculation are preserved in [TD3](../td3/README.md). [Original costs](../td3/configuration-comparison-en.csv) include two updated prices, explicit missing price coverage and native-spend evidence.
+- Pair B independently replayed the vote and compared against the repository reference file. It added [the six-model matrix](../td3/model-question-matrix.csv), [configuration table](../td3/part-b-configuration.csv) and [decision](../td3/decision.md).
+- We applied the actual TD2 family routing rule instead of treating Pair A's new proposal as the required line 6. The original rule's available-capacity assumption is stated in [routing-replay.md](../td3/routing-replay.md); both original and proposed rows remain available.
+- [Working analysis](../td3/analysis.md) includes the break-even point and uncertainty, for Pair C to confirm.
+- The [modified case](../td3/modified-decision.md) replaces 120B calls with hypothetical 404s; the [new table](../td3/part-b-configuration-modified.csv) and fallback trace evidence are retained separately.
+- [Slides](../td3/slides.pptx) and [slide 3 evidence map](../td3/slide3-sources.md) connect conclusions to original trace records and computations.
 
 ## Observations
 
@@ -25,4 +25,4 @@ Pair A: the cost archive was already supplied by the team and was uploaded befor
 
 ## Verification and next steps
 
-Rebuild offline from a fresh clone using the commands in [TD3/README.md](../TD3/README.md). No secret or model API key is needed. The day trace copies are replay data; scenario refusals are counterfactual. Run a held-out test on new questions, deploy deterministic SQL validation before delivering customer figures, and monitor a representative verified sample each week. Complete the human cross-review, oral and Moodle hand-in as required by the professor; these cannot be performed by an automated assistant on behalf of the team.
+Rebuild offline from a fresh clone using the commands in [td3/README.md](../td3/README.md). No secret or model API key is needed. The day trace copies are replay data; scenario refusals are counterfactual. Run a held-out test on new questions, deploy deterministic SQL validation before delivering customer figures, and monitor a representative verified sample each week. Complete the human cross-review, oral and Moodle hand-in as required by the professor; these cannot be performed by an automated assistant on behalf of the team.

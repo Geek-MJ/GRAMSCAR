@@ -1,0 +1,108 @@
+{
+  "case_id": "C02",
+  "reference": 590320,
+  "reference_source": "reference-td1.csv (compared with the trace reference)",
+  "ballots": [
+    {
+      "provider": "groq",
+      "model_requested": "openai/gpt-oss-120b",
+      "value": 590320,
+      "verdict": "executed"
+    },
+    {
+      "provider": "openrouter",
+      "model_requested": "cohere/north-mini-code:free",
+      "value": 0,
+      "verdict": "executed"
+    },
+    {
+      "provider": "groq",
+      "model_requested": "qwen/qwen3.8-27b",
+      "value": 590320,
+      "verdict": "executed"
+    },
+    {
+      "provider": "groq",
+      "model_requested": "openai/gpt-oss-20b",
+      "value": 0,
+      "verdict": "executed"
+    },
+    {
+      "provider": "openrouter",
+      "model_requested": "dots-studio/dots-3-note-preview:free",
+      "value": 0,
+      "verdict": "executed"
+    }
+  ],
+  "results": {
+    "2-of-3": {
+      "consensus": true,
+      "value": 590320,
+      "votes": 2,
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "matches_reference": true
+    },
+    "3-of-5": {
+      "consensus": true,
+      "value": 0,
+      "votes": 3,
+      "models": [
+        "openrouter:cohere/north-mini-code:free",
+        "groq:openai/gpt-oss-20b",
+        "openrouter:dots-studio/dots-3-note-preview:free"
+      ],
+      "matches_reference": false
+    }
+  },
+  "faulty_queries": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "value": 0,
+      "sql": "SELECT COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN product p ON o.product_id = p.product_id\nWHERE c.birth_date > '2025-09-25' AND c.birth_date <= '2026-09-25';"
+    },
+    {
+      "provider": "openrouter",
+      "model": "cohere/north-mini-code:free",
+      "value": 0,
+      "sql": "SELECT COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN product p ON o.product_id = p.product_id\nWHERE c.birth_date <= '2026-09-25' AND c.birth_date > date('2026-09-25', '-26 years')\nAND c.birth_date <= date('2026-09-25', '-25 years') AND c.birth_date > date('2026-09-25', '-26 years')\nAND o.date >= '2026-09-25 00:00:00' AND o.date < '2026-09-26 00:00:00';"
+    },
+    {
+      "provider": "openrouter",
+      "model": "dots-studio/dots-3-note-preview:free",
+      "value": 0,
+      "sql": "SELECT COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN product p ON o.product_id = p.product_id\nWHERE \n    (c.birth_date IS NOT NULL) AND\n    (strftime('%Y-%m-%d', c.birth_date) = '1999-09-25') AND\n    (strftime('%Y-%m-%d', '2026-09-25') = '2026-09-25');"
+    }
+  ],
+  "trace_rows": 102,
+  "real_rows": 102,
+  "latest_cells": 100,
+  "search_all_attempts": [
+    {
+      "case_id": "C02",
+      "wrong_value": 0,
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "openrouter:cohere/north-mini-code:free",
+        "openrouter:dots-studio/dots-3-note-preview:free"
+      ]
+    }
+  ],
+  "search_latest_attempts": [
+    {
+      "case_id": "C02",
+      "wrong_value": 0,
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "openrouter:cohere/north-mini-code:free",
+        "openrouter:dots-studio/dots-3-note-preview:free"
+      ]
+    }
+  ],
+  "mode": "real traces; Pair A source method executed in isolation",
+  "trace_sha256": "52824d66e491ad88c8ed0a13a3e63cb7c37532aa0af7c607f52ddd567dc9239f",
+  "vote_source_sha256": "106509991bd29f9b2e0948157d683f1a5465313ae0caf7b70087ce8a2e1ae4c5"
+}

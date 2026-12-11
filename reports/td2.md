@@ -36,7 +36,7 @@ Comparison between the fixed 3-model panel (`openai/gpt-oss-120b`, `cohere/north
 
 ### Objective and implementation
 
-Person 3 implemented `atelier-routage-person3.py`, a standalone routing demonstration based on Person 2's family-level model preferences. It loads model identities and TD1 summary data from `GRAMSCAR-main/five-model-summary-en.csv` and `GRAMSCAR-main/model-question-comparison-en.csv`. The `choose()` function returns an action (`RUN`, `DEFER`, or `ABSTAIN`), a selected model, a required verification method, and an explanation. The simulator does **not** call a model API or perform the verification itself.
+Person 3 implemented `atelier-routage-person3.py`, a standalone routing demonstration based on Person 2's family-level model preferences. It loads model identities and TD1 summary data from `td1/five-model-summary-en.csv` and `td1/model-question-comparison-en.csv`. The `choose()` function returns an action (`RUN`, `DEFER`, or `ABSTAIN`), a selected model, a required verification method, and an explanation. The simulator does **not** call a model API or perform the verification itself.
 
 The professor's original `atelier-routage.py` was not supplied. Consequently, these seven scenarios and their quota/refill settings are **synthetic demonstrations**, not the official professor's original or before/after outputs.
 
@@ -69,11 +69,11 @@ The `deferrable` case demonstrates a policy tradeoff: with the default settings,
 ### Reproduction
 
 ```bash
-python3 atelier-routage-person3.py
-python3 atelier-routage-person3.py --scenario deferrable --prefer-wait
+python3 td2/C-routing/atelier-routage-person3.py
+python3 td2/C-routing/atelier-routage-person3.py --scenario deferrable --prefer-wait
 ```
 
-The program requires the two CSV files under `GRAMSCAR-main/` next to the script. The scenario output is saved separately in `reports/person3-scenario-results.txt`; further explanation is in `reports/person3-routing.md`.
+The program requires the two CSV files under `td1/` in the repository. The scenario output is saved separately in `td2/C-routing/person3-scenario-results.txt`; further explanation is in `td2/C-routing/person3-routing.md`.
 
 ### Limitations and pending verification
 

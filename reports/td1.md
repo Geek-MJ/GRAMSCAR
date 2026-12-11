@@ -7,7 +7,7 @@
 
 ## What we did
 
-We calculated SQL references for the same 20 revenue questions, using the course database and its conventions: prices in euro cents excluding VAT, periods inclusive at the start and exclusive at the end, and completed age on the specified date. The 20 answers in [`reference-td1.csv`](../reference-td1.csv) match the course answer key. Independent checks by another member still need to be attributed in the final submission.
+We calculated SQL references for the same 20 revenue questions, using the course database and its conventions: prices in euro cents excluding VAT, periods inclusive at the start and exclusive at the end, and completed age on the specified date. The 20 answers in [`reference-td1.csv`](../td1/reference-td1.csv) match the course answer key. Independent checks by another member still need to be attributed in the final submission.
 
 We ran the five proposed models with the common prompts from the course skeleton. We kept the SQL they produced and the associated verdicts, latencies, token counts and errors. The final trace files contain 102 real API attempts covering all 100 model/question cells. Two attempts received HTTP 429 and were followed by successful requests; no simulated or replayed responses are included.
 
@@ -56,7 +56,7 @@ All 20 questions were run on all five models. The simplest period-only calculati
 - **D:** The first ten results are correct. C15–C17 and C19 returned incorrect values because of age filtering; C19 and C20 each had an earlier HTTP 429 event, followed by a permitted second attempt.
 - **E:** The wrong values in C02, C09, C10, C15, C16 and C18 relate to age filtering. C17 has invalid SQL (`syntax error near "AS"`), unlike an incorrect numerical result.
 
-These explanations are based on the generated SQL and the error fields, not a claim that the model always behaves this way. Each individual case is linked in [`model-question-comparison-en.csv`](../model-question-comparison-en.csv) to its original trace.
+These explanations are based on the generated SQL and the error fields, not a claim that the model always behaves this way. Each individual case is linked in [`model-question-comparison-en.csv`](../td1/model-question-comparison-en.csv) to its original trace.
 
 ## Part 3 — Selected trace analysis
 
@@ -74,16 +74,16 @@ The cases below were selected from the group's recorded results to show the diff
 
 **Common prompt fingerprint:** The TD 1 skeleton hashes the exact system and user messages for each question using SHA-256. For C19, both A and D recorded the same `prompt_sha256` (`e5396619f946e273f11d2baf48666f84d8a817fde9f7189579c96ce2c2a14119`). The C19 retry kept that same fingerprint. Across the available data, each question's fingerprint is consistent between models. The request wording was therefore held constant; differences arise from model output and access conditions, not from deliberately changing the prompt.
 
-The original source records for these examples can be found in [`state-B.jsonl`](../state-B.jsonl), [`state-C.jsonl`](../state-C.jsonl), [`state-E-C11-20.jsonl`](../state-E-C11-20.jsonl) and [`state-D-C11-C20.jsonl`](../state-D-C11-C20.jsonl). The matching CSVs keep the generated SQL and identifiers. C19 and C20 are examples of the allowed single retry; there is no evidence here of a permanent authentication or access denial.
+The original source records for these examples can be found in [`state-B.jsonl`](../td1/state-B.jsonl), [`state-C.jsonl`](../td1/state-C.jsonl), [`state-E-C11-20.jsonl`](../td1/state-E-C11-20.jsonl) and [`state-D-C11-C20.jsonl`](../td1/state-D-C11-C20.jsonl). The matching CSVs keep the generated SQL and identifiers. C19 and C20 are examples of the allowed single retry; there is no evidence here of a permanent authentication or access denial.
 
 ## Files and reproducibility evidence
 
-- [`reference-td1.csv`](../reference-td1.csv): our 20 SQL reference queries and values.
-- [`traces-td1.csv`](../traces-td1.csv) and [`traces-td1.jsonl`](../traces-td1.jsonl): all 102 real API attempts (100 latest results plus two retained HTTP 429 first attempts). Missing measurements remain blank.
-- [`model-question-comparison-en.csv`](../model-question-comparison-en.csv): one latest-result row for each of the 100 completed cells, including original trace pointers.
-- [`five-model-summary-en.csv`](../five-model-summary-en.csv): observed results by overlapping period, age, product and combined families, with access routes, dated public indices and documented exact-model paid prices when available. Where not documented, values are N/A with reasons.
-- [`prompts-en.md`](../prompts-en.md): the unchanged system prompt and user template from the course skeleton. Recorded prompt SHA-256 hashes agree across models for a given question.
-- [`modeles-autorises.json`](../modeles-autorises.json): the authorized provider/model pairs and their parameters from the course kit.
+- [`reference-td1.csv`](../td1/reference-td1.csv): our 20 SQL reference queries and values.
+- [`traces-td1.csv`](../td1/traces-td1.csv) and [`traces-td1.jsonl`](../td1/traces-td1.jsonl): all 102 real API attempts (100 latest results plus two retained HTTP 429 first attempts). Missing measurements remain blank.
+- [`model-question-comparison-en.csv`](../td1/model-question-comparison-en.csv): one latest-result row for each of the 100 completed cells, including original trace pointers.
+- [`five-model-summary-en.csv`](../td1/five-model-summary-en.csv): observed results by overlapping period, age, product and combined families, with access routes, dated public indices and documented exact-model paid prices when available. Where not documented, values are N/A with reasons.
+- [`prompts-en.md`](../td1/prompts-en.md): the unchanged system prompt and user template from the course skeleton. Recorded prompt SHA-256 hashes agree across models for a given question.
+- [`modeles-autorises.json`](../td1/modeles-autorises.json): the authorized provider/model pairs and their parameters from the course kit.
 - Original source CSVs and state JSONL files are kept in the repository, so the merged file is not the only evidence.
 
 The model-family scores overlap because some questions use several types of filter. For comparison, the price figures are the paid route of the exact model, *not* the cost paid by this sub-group: all recorded runs used free access. Sources and access dates are in the five-model CSV.
