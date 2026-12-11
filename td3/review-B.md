@@ -1,7 +1,7 @@
 # Review B — Pair B recomputes the tipping point of Pair C
 
-**Reviewer:** Maurine (Pair B), human cross-review of `TD3/analysis.md` (working analysis prepared by MJ for Pair C; Pair C's own confirmation still pending).
-**Recomputed from:** `TD3/part-b-configuration.csv` (calls per question, wrong answers, abstentions) and the formula of the assignment, Step 3.
+**Reviewer:** Maurine (Pair B), human cross-review of `td3/analysis.md` (working analysis prepared by MJ for Pair C; Pair C's own confirmation still pending).
+**Recomputed from:** `td3/part-b-configuration.csv` (calls per question, wrong answers, abstentions) and the formula of the assignment, Step 3.
 
 ## What was recomputed
 

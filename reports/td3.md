@@ -21,7 +21,7 @@ Baseline measured API-equivalent cost is USD 0.0002494215 per question, compared
 
 ## Contributions and review status
 
-Pair A: the cost archive was already supplied by the team and was uploaded before this integration (see repository history). Pair B: trace-based outcomes, corrected routing replay, business decision, modified decision, evidence and slide assembly (AI-assisted work requested by Mahij Gosai). Working analysis is available for Pair C's independent confirmation; individual assignments and reviewer names must be confirmed by the team. No other member's review or contribution is claimed without evidence. The review files state which computations were independently checked by code and which human reviews remain pending.
+Pair A: the cost archive was already supplied by the team and was uploaded before this integration (see repository history). Pair B: trace-based outcomes, corrected routing replay, business decision, modified decision, evidence and slide assembly (AI-assisted work requested by Mahij Gosai). Working analysis is available for Pair C's independent confirmation; individual assignments and reviewer names must be confirmed by the team. No other member's review or contribution is claimed without evidence. The review files state which computations were independently checked by code. Maurine has recorded the human Pair B review in [review-B.md](../td3/review-B.md); Pair A and Pair C human confirmations remain pending.
 
 ## Verification and next steps
 

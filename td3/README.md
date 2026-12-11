@@ -84,9 +84,9 @@ The first two commands reproduce the existing Part A tables, and the last two pr
 | Working tipping point, interval, and limitations | [analysis.md](analysis.md), [decision-metrics.json](decision-metrics.json) |
 | Modified case | [modified-case.md](modified-case.md), [modified-decision.md](modified-decision.md), [part-b-configuration-modified.csv](part-b-configuration-modified.csv), [decision-costs-modified.csv](decision-costs-modified.csv) |
 | Three slides and evidence links | [slides.pptx](slides.pptx), [slide3-sources.md](slide3-sources.md) |
-| Automated pre-review findings (human confirmation pending) | [review-A.md](review-A.md), [review-B.md](review-B.md), [review-C.md](review-C.md) |
+| Cross-review evidence (Pair B human review received; A/C confirmation pending) | [review-A.md](review-A.md), [review-B.md](review-B.md), [review-C.md](review-C.md) |
 | Session report | [reports/td3.md](../reports/td3.md) |
 
 Optional slide regeneration: `uv run --no-project --with python-pptx python td3/build_slides.py` (or install python-pptx in your own virtual environment). The PPTX is already included.
 
-The evidence files document the observations and assumptions. Human cross-pair reviews, contribution names, the oral, and the Moodle submission must be completed by the team. No reviewer identity or sign-off has been invented.
+The evidence files document the observations and assumptions. Pair B human review has been received; remaining cross-pair reviews, contribution names, the oral, and Moodle submission must be completed by the team. No reviewer identity or sign-off has been invented.

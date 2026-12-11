@@ -19,4 +19,4 @@ All commands are from the repository root. Rebuild with `python3 td3/compute_par
 | Withdrawal increment | USD 0.0000987215/question | [decision-metrics.json](decision-metrics.json); difference of two routing totals |
 | Modified outcome | 20/20 correct, 0/20 wrong, 0/20 abstentions; 24 attempts, 4 refusals | [part-b-configuration-modified.csv](part-b-configuration-modified.csv), routing_td2; [td2-routing-calls-modified.csv](td2-routing-calls-modified.csv), F2 C02/C08/C09/C11 |
 
-Human cross-pair link check is pending; automated evidence checks are in [verify_part_b.py](verify_part_b.py).
+Human cross-pair slide-link check is pending; automated evidence checks are in [verify_part_b.py](verify_part_b.py).
