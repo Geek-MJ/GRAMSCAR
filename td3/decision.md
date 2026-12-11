@@ -6,7 +6,7 @@
 
 We use the original 102 TD1 trace records (100 distinct cells plus two Qwen HTTP 429 retries), the 20 replay records for Ling 3.0 Flash Santé, and the 20 independent reference values in [reference-td1.csv](../td1/reference-td1.csv). The CSV/JSONL copies of the day data are not double-counted. The latest attempt of each model supplies one integer value or no value. A quorum retains its fixed panel and strict majority; the reference is consulted only after voting.
 
-The supplied TD2 voting function is used, not rewritten. Its executable AST matches the extracted function in [vote_td2.py](vote_td2.py). For line 6, we call the actual TD2 `choose()` and `load_models()` functions in [atelier-routage-person3.py](../td2/C-routing/atelier-routage-person3.py) with an explicit available-quota assumption. This corrects the distinction between the existing family rule and Part A's optional new age/non-age proposal; both rows are retained, and Part A's figures are preserved. See [routing-replay.md](routing-replay.md).
+We reused the TD2 voting function. Its executable AST matches the extracted function in [vote_td2.py](vote_td2.py). For line 6, we call the actual TD2 `choose()` and `load_models()` functions in [atelier-routage-person3.py](../td2/C-routing/atelier-routage-person3.py) with an explicit available-quota assumption. The existing family rule and the optional new age/non-age proposal are evaluated separately. See [routing-replay.md](routing-replay.md).
 
 ## Outcomes
 
@@ -27,7 +27,7 @@ All frequencies are out of the same twenty questions. Evidence: [full table](par
 
 For C02, the old 3-of-5 panel accepted 0 cents (three models agreed) instead of 590,320 cents. The fixed TD2 2-of-3 correctly returned 590,320. The day model also returns 590,320, so the new 2-of-3 gets C02 right.
 
-But on C19 the new 2-of-3 returns **0**: GPT-OSS-120B and Ling agree on zero while 20B returns the correct 1,990 cents. A deterministic SQL check of the actual age window, product and order dates would catch the discrepancy; matching numbers alone do not prove correctness. In the day model, C18 uses a birthday equality instead of completed age at the order date; C19 uses an equality against a single birth date instead of the full 25-year-old birth-date interval. The fixed panel abstains on C17 and C19. See the traces for the precise SQL and the reference file for the independent query.
+But on C19 the new 2-of-3 returns **0**: GPT-OSS-120B and Ling agree on zero while 20B returns the correct 1,990 cents. An independent SQL check of the age window, product and order dates is the proposed control for this discrepancy. Agreement alone does not establish correctness. In the day model, C18 uses a birthday equality instead of completed age at the order date; C19 uses an equality against a single birth date instead of the full 25-year-old birth-date interval. The fixed panel abstains on C17 and C19. See the traces for the precise SQL and the reference file for the independent query.
 
 ## Total cost per question
 

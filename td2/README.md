@@ -6,7 +6,7 @@
 | [B — Consensus](B-consensus/README.md) | C02 shared wrong consensus and SQL diagnosis; [review 1](B-consensus/review-1.md), [review 2](B-consensus/review-2.md) |
 | [C — Routing](C-routing/README.md) | Family accuracy, [routing policy](C-routing/PARTC.md), [simulator](C-routing/atelier-routage-person3.py); [review 1](C-routing/review-1.md), [review 2](C-routing/review-2.md) |
 
-See the [TD2 session report](../reports/td2.md) and [TD1 trace evidence](../td1/traces-td1.csv). Historical variants are retained in the corresponding pair's archive folder.
+See the [TD2 session report](../reports/td2.md) and [TD1 trace evidence](../td1/traces-td1.csv). The corresponding archive folders preserve earlier versions.
 
 ## Reproduction (from the repository root)
 

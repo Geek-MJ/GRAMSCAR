@@ -58,20 +58,20 @@ From the repository root, run:
 python3 td2/B-consensus/find_shared_wrong.py --case C02 --output td2/B-consensus/c02-votes.json
 ```
 
-When the complete TD 1 reference file is available, also compare its C02 row explicitly:
+The final check also compares C02 against the TD1 reference file:
 
 ```powershell
 python3 td2/B-consensus/find_shared_wrong.py --case C02 --reference td1/reference-td1.csv --output td2/B-consensus/c02-votes.json
 ```
 
-The first command was executed on the supplied real traces. Its [saved output](c02-votes.json) confirms:
+The [saved output](c02-votes.json) from the real traces and reference file confirms:
 
 - Fixed 2-of-3: `consensus=True, value=590320, votes=2`.
 - 3-of-5: `consensus=True, value=0, votes=3`.
 
 The JSON evidence includes the selected ballots, the faulty SQL queries, the reference source, the search results and hashes of the trace file and the submitted voting source. The updated script also reproduces the Part 1 outcomes on the twenty questions: 18 correct consensuses and 2 abstentions for the fixed panel; 17 correct consensuses, 1 wrong consensus and 2 abstentions for the five-model quorum.
 
-The vote method is executed in isolation, without importing the complete kit. This check does not run `atelier-vote.py`, call a provider or re-execute SQL. The optional reference-file comparison was checked with synthetic test inputs, kept separate from the real-trace evidence. A separate complete `reference-td1.csv` was not supplied for this revision; the real-trace run uses its recorded `reference` column. The SQL results in Sections 2 and 3 are the execution results supplied by Part 2C.
+The vote method is executed in isolation, without importing the complete kit. This check does not run `atelier-vote.py`, call a provider or re-execute SQL. The current repository includes the complete TD1 reference file; the recorded C02 vote evidence includes the explicit reference comparison. The SQL results in Sections 2 and 3 are the execution results supplied by Part 2C.
 
 ### Changes following the reviews
 

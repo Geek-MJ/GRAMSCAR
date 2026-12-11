@@ -7,7 +7,7 @@
 
 ## What we did
 
-We calculated SQL references for the same 20 revenue questions, using the course database and its conventions: prices in euro cents excluding VAT, periods inclusive at the start and exclusive at the end, and completed age on the specified date. The 20 answers in [`reference-td1.csv`](../td1/reference-td1.csv) match the course answer key. Independent checks by another member still need to be attributed in the final submission.
+We calculated SQL references for the same 20 revenue questions, using the course database and its conventions: prices in euro cents excluding VAT, periods inclusive at the start and exclusive at the end, and completed age on the specified date. The 20 answers in [`reference-td1.csv`](../td1/reference-td1.csv) match the course answer key. Individual attribution for the independent checks is not recorded.
 
 We ran the five proposed models with the common prompts from the course skeleton. We kept the SQL they produced and the associated verdicts, latencies, token counts and errors. The final trace files contain 102 real API attempts covering all 100 model/question cells. Two attempts received HTTP 429 and were followed by successful requests; no simulated or replayed responses are included.
 
@@ -60,7 +60,7 @@ These explanations are based on the generated SQL and the error fields, not a cl
 
 ## Part 3 — Selected trace analysis
 
-The cases below were selected from the group's recorded results to show the different outcomes in the TD 1 protocol. They are not claimed to be an instructor-selected set. We examined the actual generated SQL, reference value, HTTP status, prompt hash and available token/latency measurements.
+The cases below were selected from the group's recorded results to show the different outcomes in the TD 1 protocol. The group selected these examples from its recorded results. We examined the actual generated SQL, reference value, HTTP status, prompt hash and available token/latency measurements.
 
 | Model / case | Observed outcome | Technical explanation |
 |---|---|---|
@@ -90,16 +90,12 @@ The model-family scores overlap because some questions use several types of filt
 
 ## Limitations and decisions
 
-We used the latest observed result per available model/question cell, so these results describe this small dataset and prompt rather than the general quality of a model. Two D cells had an HTTP 429 response before the second attempt; their first attempts remain in the original and merged traces. Measurements unavailable on rate-limited attempts remain blank. The original orchestration script is tracked in the repository. The SHA-256-checked `bootstrap_td1.py` restores the official runtime from the student pack, and offline replay was locally verified on the 20 Model C records (12/20 correct, matching the original score). Another member should still run the README commands from a fresh clone.
+We used the latest observed result per available model/question cell, so these results describe this small dataset and prompt rather than the general quality of a model. Two D cells had an HTTP 429 response before the second attempt; their first attempts remain in the original and merged traces. Measurements unavailable on rate-limited attempts remain blank. The original orchestration script is tracked in the repository. The SHA-256-checked `bootstrap_td1.py` restores the official runtime from the student pack, and offline replay was locally verified on the 20 Model C records (12/20 correct, matching the original score). A second member’s full TD1 replay is not documented.
 
 The final four B results (C05–C08) were provided as original JSONL and CSV traces. No cases were filled with invented, simulated or replayed model responses.
 
 ## Contributions
 
-Cyril Ibrahim ran Model C on C01–C20 and recorded the original CSV and JSONL results. The shared repository contains contributions for the SQL references and models A, B, D and E. The final report still needs the group to confirm who performed each allocation and who independently checked each SQL reference; these roles cannot be determined reliably from the filenames.
+Cyril Ibrahim ran Model C on C01–C20 and recorded the original CSV and JSONL results. The shared repository contains contributions for the SQL references and models A, B, D and E. Individual assignments for the other models and independent reference checks are not specified in the recorded evidence.
 
-AI assistance was used to consolidate the existing experiment data, prepare the comparative tables and draft this report. The original model outputs were not altered to improve scores. The sub-group remains responsible for reviewing the files and explanations.
-
-## Next steps
-
-Confirm individual contributions and independent reference checks with the other group members. Have a second member run the documented fresh-clone replay and verify that it matches the 100-cell comparison. Then submit the public repository URL, the final full commit hash and this report's commit-specific link on Moodle before **25 October 2026, 23:59 (Paris time)**.
+AI assistance was used to consolidate the existing experiment data, prepare the comparative tables and document the experiment. The original model outputs were not altered to improve scores. The group retained responsibility for the submitted results.

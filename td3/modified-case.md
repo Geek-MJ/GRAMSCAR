@@ -26,11 +26,11 @@ The full table contains both cost columns, the API equivalent per question, the 
 
 The quorums retain their panel sizes and thresholds. The known subtotals fall by 0.00789293 USD in each quorum because the 120B calls become refusals. Each panel still contains at least one model without a documented exact paid price, so its full API equivalent remains `N/A`. [Modified decisions by question](question-decisions-modified.csv)
 
-These are the cost and outcome inputs for the Pair B decision. To measure the effect on the chosen use case, compare its total cost per question before and after the withdrawal, including the agreed costs of a wrong answer and of an abstention.
+The Pair B decision below compares total cost per question before and after withdrawal, including the assumed costs of errors and abstentions.
 
 ## Integrated Pair B decision
 
-The original TD2 rule is evaluated as required by the assignment in addition to the proposed age/non-age routing above. The full corrected table, with all six required configurations, is [part-b-configuration-modified.csv](part-b-configuration-modified.csv). The unchanged use case is a customer-facing revenue figure, with the lecture's illustrative USD 200/error and USD 2/abstention.
+The original TD2 rule is evaluated as required by the assignment in addition to the proposed age/non-age routing above. The integrated table, with all six required configurations, is [part-b-configuration-modified.csv](part-b-configuration-modified.csv). The unchanged use case is a customer-facing revenue figure, with the lecture's illustrative USD 200/error and USD 2/abstention.
 
 The original TD2 routing selects Qwen on the four affected F2 cases after a simulated refusal, preserving 20 correct of 20, zero wrong and zero abstentions. Its measured total API-equivalent cost rises from USD 0.0002494215 to USD 0.000348143 per question. The difference is USD 0.0000987215 per question. It remains the conditional recommendation, with deterministic source SQL verification required before delivery, including on fallback. Additional verification cost and performance are unmeasured.
 

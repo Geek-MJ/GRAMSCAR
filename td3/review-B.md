@@ -23,3 +23,6 @@
 
 - No numerical fix needed.
 - `analysis.md` says "it does not claim that a member of Pair C has reviewed it": Pair C must still review it and record its own confirmation; this Pair B review checks the figures only.
+
+
+**Repository note:** Pair C subsequently added its independent analysis files in [Analyse_Pair_C](Analyse_Pair_C/). This review records Maurine's original findings; it does not establish an additional human sign-off.

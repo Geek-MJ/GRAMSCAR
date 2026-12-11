@@ -1,4 +1,4 @@
-# TD3 — quantitative analysis (working analysis for Pair C to review)
+# TD3 — Quantitative analysis
 
 ## Tipping point
 
@@ -27,4 +27,4 @@ Under this deliberately asymmetric stress (routing at its upper bound, alternati
 
 Evidence: [computed metrics](decision-metrics.json), [cost table](decision-costs.csv), [calculation](compute_part_b.py). Reproduce from repository root with `python3 td3/compute_part_a.py && python3 td3/compute_part_b.py`.
 
-This working analysis is provided for Pair C's confirmation; it does not claim that a member of Pair C has reviewed it.
+Pair C's detailed results are recorded in [tipping point](Analyse_Pair_C/tipping-point.md), [uncertainty](Analyse_Pair_C/uncertainty.md) and [limits and conclusion](Analyse_Pair_C/limits_conclusion.md).

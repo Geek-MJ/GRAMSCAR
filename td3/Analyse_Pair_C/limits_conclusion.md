@@ -12,7 +12,7 @@ This part uses the results of Person 1 (`tipping-point.md`) and Person 2 (`uncer
 
 2. **Test questions are not real user questions.** Real customers ask new, unclear and sometimes wrong questions, in other words and about other tables. Our 20 questions are clean and known in advance. Results on this test bench do not transfer directly to real traffic.
 
-3. **20 questions give no general error rate and no permanent ranking.** "0 wrong out of 20" does not mean "0 % errors": with 95 % confidence, the real error rate of routing could be up to **16.1 %** (Person 2). One batch does not rank the models for good.
+3. **20 questions give no general error rate and no permanent ranking.** "0 wrong out of 20" does not mean "0 % errors": the descriptive 95% Wilson interval has an upper bound of **16.1%** (Person 2). One batch does not establish a permanent ranking.
 
 4. **The routing rule was built on the same data.** The TD2 families were chosen from these TD1 results, so 20 of 20 is an in-sample, optimistic score.
 

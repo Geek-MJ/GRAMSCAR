@@ -51,9 +51,9 @@ A notable pattern in this run: **all 10 questions without a customer-age filter 
 | C18 | 147,810 | 62,480 | Age filter lacks a matching upper age bound and can include orders from older customers |
 | C19 | 71,640 | 1,990 | Age calculation uses incomplete birth-year logic and includes customers outside the exact-25-year age range |
 
-The observations in the last column are based on the actual generated SQL in `traces-C.csv`; detailed causal explanations should be reviewed against the database before using them as definitive claims about every affected row.
+The observations in the last column are based on the actual generated SQL in `traces-C.csv`; the causal explanations describe the saved SQL rather than a verified row-by-row database diagnosis.
 
-## Limits and next steps
+## Limitations
 
 - This is one run of one model on this fixed course dataset; it does not establish general model accuracy.
 - All responses in this file are genuine recorded outputs, including mistakes. No unsuccessful cases were silently corrected or re-run.

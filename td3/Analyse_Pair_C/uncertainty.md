@@ -1,11 +1,8 @@
 # Person 2 — Uncertainty
 
-## Question and conclusion
+## Conclusion
 
-Does our original recommendation still hold when we account for uncertainty?
-
-**Keep TD2 routing with an independent deterministic SQL check as a conditional
-recommendation. Do not claim that routing is a proven winner or has zero risk.**
+**TD2 routing with an independent deterministic SQL check remains our conditional recommendation.**
 It gave the best observed result, but twenty questions are too few to establish
 its performance on new questions. The check is required by the recommendation;
 its effectiveness and extra cost have not been measured in this project.
@@ -40,7 +37,7 @@ not twenty additional independent observations.
 
 ## Baseline: accuracy intervals for every configuration
 
-Counts come from [part-b-configuration.csv](part-b-configuration.csv).
+Counts come from [part-b-configuration.csv](../part-b-configuration.csv).
 The first six rows are the required configurations; the last two are optional
 comparisons retained in the repository.
 
@@ -75,7 +72,7 @@ future risk. For routing only, accuracy and the wrong-answer rate are complement
 because there were no abstentions. In general, 1 - accuracy includes both wrong
 answers and abstentions; it must not be used as the wrong-answer rate.
 
-## Does uncertainty change the recommendation?
+## Effect of uncertainty on the recommendation
 
 Routing has the highest observed accuracy. However, its interval overlaps those
 of all the other baseline configurations. These are separate intervals for each
@@ -117,13 +114,13 @@ from API-equivalent cost.
 evaluation, with abstention when verification cannot be established. Validate
 the policy on new, representative questions before relying on its apparent
 advantage. We cannot confirm a statistically established production winner from
-this batch. This conclusion agrees with [analysis.md](analysis.md) and qualifies
-the recommendation in [decision.md](decision.md).
+this batch. This conclusion agrees with [analysis.md](../analysis.md) and qualifies
+the recommendation in [decision.md](../decision.md).
 
 ## Modified case: GPT-OSS-120B withdrawal
 
 For completeness, the same method applied to
-[part-b-configuration-modified.csv](part-b-configuration-modified.csv) gives:
+[part-b-configuration-modified.csv](../part-b-configuration-modified.csv) gives:
 
 | Configuration | Correct | Wrong | Abstained | Accuracy | Wilson 95% interval |
 |---|---:|---:|---:|---:|---:|
@@ -143,7 +140,7 @@ not newly measured under an outage. GPT-OSS-120B's 0/20 row is a mechanical
 consequence of the simulated withdrawal; its Wilson upper limit must not be
 read as a chance that a withdrawn model will answer successfully.
 
-## Simple English explanation for the presentation
+## Interpretation
 
 > Our routing rule answered all twenty questions correctly. But twenty questions
 > are a small sample. Its Wilson 95% accuracy interval is about 84% to 100%, so
@@ -171,8 +168,8 @@ python td3/compute_uncertainty.py
 ```
 
 The script reads the two existing configuration tables and writes
-[uncertainty-intervals.csv](uncertainty-intervals.csv): sixteen rows, with full
+[uncertainty-intervals.csv](../uncertainty-intervals.csv): sixteen rows, with full
 precision to twelve decimal places for accuracy, wrong-answer and abstention
 rate intervals. Report percentages above are rounded to two decimal places.
 It makes no network or model calls and does not change the source tables.
-The existing twenty-question counts are preserved; no human review is claimed.
+The original twenty-question counts are preserved.

@@ -1,6 +1,6 @@
 # Line 6 — replay of the actual TD2 routing rule
 
-The official TD3 brief requires the rule in the repository. Part A's archive contains a **new** age/non-age policy (`routing_proposed_td3`); we keep it as an optional comparison, not as the required line 6.
+We evaluated the original TD2 routing rule as configuration six. The separate age/non-age policy (`routing_proposed_td3`) is an optional comparison.
 
 We invoke `load_models()` and `choose()` in [atelier-routage-person3.py](../td2/C-routing/atelier-routage-person3.py), unchanged. Its existing family-case map and preferences are used before inspecting the answers. Each eligible free resource is assumed to have capacity available for the batch; no actual quota, latency or subscription availability is inferred. We select the customer use case, deadline 0 for immediate execution. The original implementation is an illustrative TD2 simulator; this is a trace-backed application of that rule, not a fresh API run.
 
@@ -16,4 +16,4 @@ Baseline: 16 calls to 20B + 4 to 120B; 20 attempts, 20/20 cost coverage, 20 corr
 
 The outcome table measures selected model values **before** the required downstream check. We choose deterministic SQL verification rather than a quorum for the customer use case. Verification is not executed or costed in this replay. If its result cannot be established, the system must abstain.
 
-Evidence: [baseline audit](td2-routing-calls.csv), [modified audit](td2-routing-calls-modified.csv), [baseline ballots](part-b-decisions.csv), [modified ballots](part-b-decisions-modified.csv). The correct result on all twenty is in-sample; do not infer general superiority.
+Evidence: [baseline audit](td2-routing-calls.csv), [modified audit](td2-routing-calls-modified.csv), [baseline ballots](part-b-decisions.csv), [modified ballots](part-b-decisions-modified.csv). The twenty correct results are in-sample and do not establish superiority on new questions.

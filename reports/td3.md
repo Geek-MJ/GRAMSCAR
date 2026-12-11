@@ -1,28 +1,41 @@
-# TD3 — GRAMSCAR | Quantifying and deciding
+# TD3 — Quantifying and deciding
 
-**Session:** 11 December 2026. **Sub-group:** DIA2_3 (GRAMSCAR).
+**ESILV · DIA2_3 (GRAMSCAR) · 11 December 2026**
 
-## Work and results
+## Objective
 
-The project answers numeric business questions by generating SQL, executing it and checking the returned value. TD3 uses the TD1/TD2 traces and the professor's dated prices and additional model, without new API calls.
+We compared the cost and reliability of answering SQL revenue questions with individual models, fixed quorums and the original TD2 routing rule. The use case is a customer-facing revenue figure. We reused the TD1 traces, the day-model replay and the dated prices, without making new API calls.
 
-- Pair A's uploaded archive and calculation are preserved in [TD3](../td3/README.md). [Original costs](../td3/configuration-comparison-en.csv) include two updated prices, explicit missing price coverage and native-spend evidence.
-- Pair B independently replayed the vote and compared against the repository reference file. It added [the six-model matrix](../td3/model-question-matrix.csv), [configuration table](../td3/part-b-configuration.csv) and [decision](../td3/decision.md).
-- We applied the actual TD2 family routing rule instead of treating Pair A's new proposal as the required line 6. The original rule's available-capacity assumption is stated in [routing-replay.md](../td3/routing-replay.md); both original and proposed rows remain available.
-- [Working analysis](../td3/analysis.md) includes the break-even point and uncertainty, for Pair C to confirm.
-- The [modified case](../td3/modified-decision.md) replaces 120B calls with hypothetical 404s; the [new table](../td3/part-b-configuration-modified.csv) and fallback trace evidence are retained separately.
-- [Slides](../td3/slides.pptx) and [slide 3 evidence map](../td3/slide3-sources.md) connect conclusions to original trace records and computations.
+## Results and decision
 
-## Observations
+| Configuration | Correct / wrong / abstained | Total estimated USD/question |
+|---|---:|---:|
+| GPT-OSS-20B | 18 / 2 / 0 | 20.000198001 |
+| GPT-OSS-120B | 19 / 1 / 0 | 10.0003946465 |
+| Original TD2 routing | 20 / 0 / 0 | 0.0002494215 |
 
-The existing routing rule returns 20/20 correct answers on the original batch and on the simulated withdrawal with Qwen fallback. This is in-sample, retrospective evidence only. The day quorum accepts a wrong value on C19, and the old five-model quorum accepted a wrong value on C02. A majority is not truth. For the selected customer-facing revenue figure, the recommendation is routing with deterministic SQL verification, not routing without a check. Additional check cost and performance are unmeasured.
+The total combines API-equivalent calls, USD 200 per wrong answer and USD 2 per abstention. These are illustrative business costs, not measured company losses. The remaining configurations and unavailable price entries are documented in the [full table](../td3/part-b-configuration.csv) and [decision costs](../td3/decision-costs.csv).
 
-Baseline measured API-equivalent cost is USD 0.0002494215 per question, compared with USD 0.000348143 after withdrawal. The observed increment is USD 0.0000987215 per question. The 95% Wilson interval of 0/20 wrong answers is 0–16.1%, and conservative stress does not establish a robust winner. The professor's example costs USD 200/error and USD 2/abstention are assumed, not company estimates. Actual spend is separate; unknown amounts remain N/A.
+We recommend the original TD2 routing rule with an independent deterministic SQL check before delivery. The earlier five-model quorum accepted an incorrect zero on C02; the new day quorum made the same type of error on C19. Agreement alone is insufficient for a customer-facing figure.
 
-## Contributions and review status
+## Withdrawal scenario
 
-Pair A: the cost archive was already supplied by the team and was uploaded before this integration (see repository history). Pair B: trace-based outcomes, corrected routing replay, business decision, modified decision, evidence and slide assembly (AI-assisted work requested by Mahij Gosai). Working analysis is available for Pair C's independent confirmation; individual assignments and reviewer names must be confirmed by the team. No other member's review or contribution is claimed without evidence. The review files state which computations were independently checked by code. Maurine has recorded the human Pair B review in [review-B.md](../td3/review-B.md); Pair A and Pair C human confirmations remain pending.
+When GPT-OSS-120B is withdrawn in the simulation, Qwen replaces it on four F2 questions. The routing rule retains 20/20 correct results. Its estimated cost rises to USD 0.000348143 per question, an increase of USD 0.0000987215. The [modified table](../td3/part-b-configuration-modified.csv) and [decision](../td3/modified-decision.md) record the effect on every configuration.
 
-## Verification and next steps
+## Analysis and limitations
 
-Rebuild offline from a fresh clone using the commands in [td3/README.md](../td3/README.md). No secret or model API key is needed. The day trace copies are replay data; scenario refusals are counterfactual. Run a held-out test on new questions, deploy deterministic SQL validation before delivering customer figures, and monitor a representative verified sample each week. Complete the human cross-review, oral and Moodle hand-in as required by the professor; these cannot be performed by an automated assistant on behalf of the team.
+Pair C calculated a tipping point of USD 0.000514205 per incorrect answer against 20B alone. The Wilson 95% wrong-answer interval for routing is 0–16.1%. At the upper bound, the stressed cost is approximately USD 32.23 per question, higher than the observed costs of 20B and 120B. The recommendation is therefore conditional, not a statistically established production winner.
+
+The questions are designed, correlated and drawn from the same batch used to develop the routing policy. The day model is replayed and the outage is simulated. Actual Groq spend, live quota availability, verification cost and performance are unmeasured. Production use requires independent validation on new questions and abstention when a result cannot be verified.
+
+## Contributions and evidence
+
+| Pair | Contribution |
+|---|---|
+| A | [Cost calculation](../td3/compute_part_a.py), dated prices and modified case costs |
+| B | [Outcome replay](../td3/compute_part_b.py), decision, modified decision and three slides |
+| C | [Tipping point](../td3/Analyse_Pair_C/tipping-point.md), [uncertainty](../td3/Analyse_Pair_C/uncertainty.md) and [final conclusion](../td3/Analyse_Pair_C/limits_conclusion.md) |
+
+AI assistance supported code, calculations and documentation. The source traces were retained. Maurine recorded the human Pair B cross-review in [review-B.md](../td3/review-B.md); the [A](../td3/review-A.md) and [C](../td3/review-C.md) files record automated checks rather than human sign-offs. Individual contribution assignments beyond the recorded evidence are not specified.
+
+The [TD3 README](../td3/README.md) lists the reproduction commands. Independent automated checks cover all 320 configuration-question decisions across the two scenarios. The [presentation](../td3/slides.pptx) and [figure evidence](../td3/slide3-sources.md) are included in the repository.
