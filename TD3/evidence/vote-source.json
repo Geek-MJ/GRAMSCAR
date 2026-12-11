@@ -1,0 +1,10 @@
+{
+  "source_file": "skeleton-multi-llm-en.py",
+  "source_sha256": "106509991bd29f9b2e0948157d683f1a5465313ae0caf7b70087ce8a2e1ae4c5",
+  "source_lines": [
+    604,
+    678
+  ],
+  "method": "Orchestrateur.vote_k_sur_n",
+  "adaptation": "Method body unchanged; unindented, Counter import added; self=None when called."
+}

@@ -44,7 +44,7 @@ def read_csv(path):
         reader.fieldnames
         end = reader.line_num
         for index, row in enumerate(reader, 1):
-            row["_source"] = f"td3/{path.name}"
+            row["_source"] = f"TD3/{path.name}"
             row["_record"] = index
             row["_lines"] = f"{end + 1}-{reader.line_num}"
             end = reader.line_num
@@ -67,7 +67,7 @@ def fmt(value):
 
 def write_csv(name, rows, fields=None):
     with (HERE / name).open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields or list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=fields or list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
